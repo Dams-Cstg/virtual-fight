@@ -858,12 +858,29 @@
         }
 
         function updateSkillPreview() {
+            // Collect all currently selected IDs
+            const allSelected = [];
+            for (let slot = 1; slot <= 3; slot++) {
+                const sel = document.getElementById('skill-slot-' + slot);
+                if (sel) allSelected.push(parseInt(sel.value));
+            }
+
             for (let slot = 1; slot <= 3; slot++) {
                 const select = document.getElementById('skill-slot-' + slot);
                 if (!select) return;
                 const skillId = parseInt(select.value);
                 selectedSkills[slot - 1] = skillId;
                 const sk = skillPool[skillId];
+
+                // Disable options already chosen by another slot
+                Array.from(select.options).forEach(opt => {
+                    const optId = parseInt(opt.value);
+                    // Disable if chosen by ANOTHER slot (not this one)
+                    const chosenByOther = allSelected.some((id, idx) => id === optId && (idx + 1) !== slot);
+                    opt.disabled = chosenByOther;
+                    opt.style.color = chosenByOther ? '#555' : '';
+                });
+
                 const info = document.getElementById('skill-slot-' + slot + '-info');
                 info.innerHTML = '<i class="fa-solid fa-info-circle mr-1 text-cyber-neon"></i>' + sk.desc + 
                     ' • <span class="text-cyber-purple font-bold">' + sk.cost + ' PM</span>' +
@@ -1171,26 +1188,49 @@
         function enemyTurn() {
             if (battleState.enemyHp <= 0) return;
 
-            // AI Skill selection based on available mana
-            let availableSkills = battleState.enemyData.skills.filter((s, idx) => battleState.enemyMana >= s.cost && battleState.enemyCd[idx] === 0);
-            
-            if (availableSkills.length === 0) {
-                // Enemy recovers mana
+            // === IA INTELLIGENTE : pool de 4 actions possibles ===
+            // 1) Attaque de base (toujours dispo, force * 0.4, max 30)
+            // 2-4) Compétences 1,2,3 si mana et CD ok
+
+            const actions = [];
+
+            // Action 0 : attaque de base IA
+            actions.push({ type: 'basic' });
+
+            // Actions 1-3 : compétences si disponibles
+            battleState.enemyData.skills.forEach((s, idx) => {
+                if (battleState.enemyMana >= s.cost && battleState.enemyCd[idx] === 0) {
+                    actions.push({ type: 'skill', skill: s, idx });
+                }
+            });
+
+            // Si aucune compétence ni attaque de base n'est possible (peu probable),
+            // l'ennemi récupère de la mana
+            if (actions.length === 0) {
                 battleState.enemyMana = Math.min(battleState.enemyData.maxMana, battleState.enemyMana + 30);
                 logMessage(`<span class="text-cyber-pink">[TOUR ${battleState.round}] ${battleState.enemyData.name} médite pour recharger sa Mana.</span>`);
             } else {
-                // Pick random available skill
-                let chosenSkillIdx = Math.floor(Math.random() * availableSkills.length);
-                let skill = availableSkills[chosenSkillIdx];
-                let originalIdx = battleState.enemyData.skills.indexOf(skill);
+                // Choisir aléatoirement parmi les actions disponibles (pool de max 4)
+                const chosen = actions[Math.floor(Math.random() * actions.length)];
 
-                battleState.enemyMana -= skill.cost;
-                battleState.enemyCd[originalIdx] = skill.cd + 1;
+                if (chosen.type === 'basic') {
+                    // Attaque de base IA : force * 0.35, max 28, min 5
+                    let dmg = Math.max(5, Math.min(28, Math.round(battleState.enemyData.strength * 0.35 - currentCharacter.defense * 0.2)));
+                    battleState.playerHp -= dmg;
+                    logMessage(`<span class="text-cyber-pink">[TOUR ${battleState.round}] ${battleState.enemyData.name} frappe directement ! Vous subissez <strong>${dmg} dégâts</strong>.</span>`);
+                } else {
+                    const { skill, idx } = chosen;
+                    battleState.enemyMana -= skill.cost;
+                    battleState.enemyCd[idx] = (skill.cd !== undefined ? skill.cd : skill.cdMax || 0) + 1;
 
-                let dmg = Math.max(8, Math.round(battleState.enemyData.strength * 0.7 - currentCharacter.defense * 0.3));
-                battleState.playerHp -= dmg;
-
-                logMessage(`<span class="text-cyber-pink">[TOUR ${battleState.round}] ${battleState.enemyData.name} utilise ${skill.name} ! Vous subissez ${dmg} dégâts.</span>`);
+                    // Dégâts : utilise dmgMult si dispo, sinon basé sur index
+                    const mult = skill.dmgMult || (1 + idx * 0.5);
+                    let dmg = Math.max(8, Math.round(
+                        (battleState.enemyData.strength * 0.6 + mult * 12) - currentCharacter.defense * 0.25
+                    ));
+                    battleState.playerHp -= dmg;
+                    logMessage(`<span class="text-cyber-pink">[TOUR ${battleState.round}] ${battleState.enemyData.name} utilise <strong>${skill.name}</strong> ! Vous subissez <strong>${dmg} dégâts</strong>.</span>`);
+                }
             }
 
             // Tick down enemy cooldowns

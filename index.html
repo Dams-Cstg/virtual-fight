@@ -271,68 +271,44 @@
                     </div>
                 </div>
 
-                <!-- STEP 3: SKILLS OVERVIEW (FIXED) -->
+                <!-- STEP 3: SKILL SELECTION -->
                 <div id="step-3" class="hidden space-y-6">
                     <h3 class="text-lg font-bold text-cyber-neon flex items-center">
                         <span class="w-7 h-7 rounded-full bg-cyber-neon/20 border border-cyber-neon text-cyber-neon flex items-center justify-center text-sm mr-3 font-orbitron">3</span>
                         Arsenal &amp; Compétences Spéciales
                     </h3>
-                    <p class="text-xs text-gray-400">Les compétences de votre combattant sont prédéfinies selon son archétype. Coûts en Mana et temps de recharge sont fixes.</p>
+                    <p class="text-xs text-gray-400">Choisissez 3 compétences parmi les 20 disponibles. Chaque compétence a un coût en Mana et un temps de recharge unique. Vous disposez aussi d'une attaque de base gratuite.</p>
 
-                    <div class="space-y-4" id="skills-display-container">
-                        <!-- Skill 1 -->
-                        <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-cyber-neon uppercase">Compétence 1 (Légère)</span>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                                <div class="bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-white font-semibold" id="skill-1-display">Poing d'Acier</div>
-                                <div>
-                                    <label class="text-[10px] text-gray-400 block mb-1">Coût PM</label>
-                                    <div class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-cyber-purple font-bold"><i class="fa-solid fa-lock text-gray-600 mr-1"></i>15 PM</div>
-                                </div>
-                                <div>
-                                    <label class="text-[10px] text-gray-400 block mb-1">Recharge (Tours)</label>
-                                    <div class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-gray-300"><i class="fa-solid fa-lock text-gray-600 mr-1"></i>0 tour</div>
-                                </div>
-                            </div>
+                    <div class="bg-cyber-dark/60 p-3 rounded-xl border border-emerald-500/30 mb-2">
+                        <div class="flex items-center gap-2 text-emerald-400 text-sm font-bold">
+                            <i class="fa-solid fa-hand-fist"></i>
+                            <span>Attaque de Base</span>
+                            <span class="ml-auto text-xs text-gray-400">Gratuite • Pas de recharge • Dégâts selon Force (max 30)</span>
                         </div>
+                    </div>
 
-                        <!-- Skill 2 -->
-                        <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-cyber-purple uppercase">Compétence 2 (Puissante)</span>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                                <div class="bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-white font-semibold" id="skill-2-display">Choc Sismique</div>
-                                <div>
-                                    <label class="text-[10px] text-gray-400 block mb-1">Coût PM</label>
-                                    <div class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-cyber-purple font-bold"><i class="fa-solid fa-lock text-gray-600 mr-1"></i>35 PM</div>
-                                </div>
-                                <div>
-                                    <label class="text-[10px] text-gray-400 block mb-1">Recharge (Tours)</label>
-                                    <div class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-gray-300"><i class="fa-solid fa-lock text-gray-600 mr-1"></i>1 tour</div>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Skill Slot 1 -->
+                    <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-neon/30 space-y-2">
+                        <span class="text-xs font-bold text-cyber-neon uppercase">Emplacement 1</span>
+                        <select id="skill-slot-1" onchange="updateSkillPreview()" class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyber-neon transition cursor-pointer">
+                        </select>
+                        <div id="skill-slot-1-info" class="text-xs text-gray-400"></div>
+                    </div>
 
-                        <!-- Skill 3 -->
-                        <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-border space-y-3">
-                            <div class="flex items-center justify-between">
-                                <span class="text-xs font-bold text-cyber-pink uppercase">Compétence 3 (Ultime / Dévastatrice)</span>
-                            </div>
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                                <div class="bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-white font-semibold" id="skill-3-display">Impact Titan</div>
-                                <div>
-                                    <label class="text-[10px] text-gray-400 block mb-1">Coût PM</label>
-                                    <div class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-cyber-purple font-bold"><i class="fa-solid fa-lock text-gray-600 mr-1"></i>60 PM</div>
-                                </div>
-                                <div>
-                                    <label class="text-[10px] text-gray-400 block mb-1">Recharge (Tours)</label>
-                                    <div class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-gray-300"><i class="fa-solid fa-lock text-gray-600 mr-1"></i>3 tours</div>
-                                </div>
-                            </div>
-                        </div>
+                    <!-- Skill Slot 2 -->
+                    <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-purple/30 space-y-2">
+                        <span class="text-xs font-bold text-cyber-purple uppercase">Emplacement 2</span>
+                        <select id="skill-slot-2" onchange="updateSkillPreview()" class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyber-purple transition cursor-pointer">
+                        </select>
+                        <div id="skill-slot-2-info" class="text-xs text-gray-400"></div>
+                    </div>
+
+                    <!-- Skill Slot 3 -->
+                    <div class="bg-cyber-dark/60 p-4 rounded-xl border border-cyber-pink/30 space-y-2">
+                        <span class="text-xs font-bold text-cyber-pink uppercase">Emplacement 3</span>
+                        <select id="skill-slot-3" onchange="updateSkillPreview()" class="w-full bg-cyber-card border border-cyber-border rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-cyber-pink transition cursor-pointer">
+                        </select>
+                        <div id="skill-slot-3-info" class="text-xs text-gray-400"></div>
                     </div>
 
                     <div class="flex justify-between pt-4">
@@ -447,7 +423,7 @@
                 <!-- Combat Action Deck & Controls -->
                 <div id="combat-controls" class="bg-cyber-dark border border-cyber-border rounded-xl p-5 mb-6">
                     <h4 class="text-xs font-bold text-gray-400 uppercase tracking-widest mb-4">Panneau de Commandes Tactiques</h4>
-                    <div id="skills-button-container" class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                    <div id="skills-button-container" class="grid grid-cols-1 sm:grid-cols-5 gap-3">
                         <!-- Generated via JS -->
                     </div>
                 </div>
@@ -515,7 +491,8 @@
                     { name: "Poing Météore", cost: 15, cd: 0 },
                     { name: "Kamehameha Quantique", cost: 40, cd: 1 },
                     { name: "Ultra Instinct Numérique", cost: 65, cd: 3 }
-                ]
+                ],
+                skillIds: [8, 5, 19]
             },
             {
                 name: "Batman Arkham Nexus",
@@ -526,7 +503,8 @@
                     { name: "Batarang Électrique", cost: 10, cd: 0 },
                     { name: "Pression Tactique", cost: 30, cd: 1 },
                     { name: "Protocole Knightfall", cost: 50, cd: 2 }
-                ]
+                ],
+                skillIds: [10, 12, 17]
             },
             {
                 name: "Saitama One-Punch OS",
@@ -537,7 +515,8 @@
                     { name: "Série Normale de Coups", cost: 10, cd: 0 },
                     { name: "Série Sérieuse : Poing Solaire", cost: 45, cd: 2 },
                     { name: "One Punch Absolu", cost: 70, cd: 4 }
-                ]
+                ],
+                skillIds: [3, 8, 19]
             },
             {
                 name: "Dark Vador Protocol",
@@ -548,7 +527,8 @@
                     { name: "Jet de Sabre Laser", cost: 15, cd: 0 },
                     { name: "Étranglement Quantique", cost: 35, cd: 1 },
                     { name: "Courroux du Côté Obscur", cost: 60, cd: 3 }
-                ]
+                ],
+                skillIds: [0, 15, 13]
             },
             {
                 name: "Luigino le Plombier Vert",
@@ -559,7 +539,8 @@
                     { name: "Boule de Feu Émeraude", cost: 12, cd: 0 },
                     { name: "Aspirateur Spectral", cost: 30, cd: 1 },
                     { name: "Étoile Invincible Verte", cost: 55, cd: 3 }
-                ]
+                ],
+                skillIds: [7, 4, 9]
             },
             {
                 name: "Vejita Prince Orbital",
@@ -570,7 +551,8 @@
                     { name: "Rafale de Ki Royal", cost: 15, cd: 0 },
                     { name: "Canon Galick Cosmique", cost: 40, cd: 1 },
                     { name: "Explosion Finale Solaire", cost: 70, cd: 4 }
-                ]
+                ],
+                skillIds: [0, 5, 11]
             },
             {
                 name: "Yamura Loup du Désert",
@@ -581,7 +563,8 @@
                     { name: "Croc du Loup Solitaire", cost: 10, cd: 0 },
                     { name: "Frappe Cyclone du Désert", cost: 28, cd: 1 },
                     { name: "Sphère d'Énergie Suprême", cost: 50, cd: 2 }
-                ]
+                ],
+                skillIds: [7, 14, 6]
             },
             {
                 name: "Kuririn Moine Astral",
@@ -592,7 +575,8 @@
                     { name: "Disque Tranchant Solaire", cost: 18, cd: 0 },
                     { name: "Vague d'Énergie Sacrée", cost: 35, cd: 1 },
                     { name: "Flash Aveuglant Cosmique", cost: 55, cd: 3 }
-                ]
+                ],
+                skillIds: [3, 1, 17]
             },
             {
                 name: "Celluloid Bio-Parfait",
@@ -603,7 +587,8 @@
                     { name: "Absorption Cellulaire", cost: 15, cd: 0 },
                     { name: "Kamehameha Copié", cost: 40, cd: 1 },
                     { name: "Nova Solaire Parfaite", cost: 65, cd: 3 }
-                ]
+                ],
+                skillIds: [15, 18, 13]
             },
             {
                 name: "Genoz Cyborg Incendiaire",
@@ -614,7 +599,8 @@
                     { name: "Poing à Réaction", cost: 12, cd: 0 },
                     { name: "Incinération Mécanique", cost: 35, cd: 1 },
                     { name: "Canon Spirale Infernal", cost: 60, cd: 3 }
-                ]
+                ],
+                skillIds: [2, 5, 11]
             },
             {
                 name: "Tatsumi Tornade Psychique",
@@ -625,7 +611,8 @@
                     { name: "Projection Télékinésique", cost: 15, cd: 0 },
                     { name: "Tempête Psychique", cost: 40, cd: 1 },
                     { name: "Cataclysme Gravitationnel", cost: 70, cd: 4 }
-                ]
+                ],
+                skillIds: [9, 14, 19]
             },
             {
                 name: "Remia l'Oni Azurée",
@@ -636,7 +623,8 @@
                     { name: "Chaînes Givrées", cost: 12, cd: 0 },
                     { name: "Fléau de l'Oni de Glace", cost: 35, cd: 1 },
                     { name: "Sacrifice Glacial Absolu", cost: 60, cd: 3 }
-                ]
+                ],
+                skillIds: [1, 15, 6]
             },
             {
                 name: "Ramia l'Oni Rosée",
@@ -647,7 +635,8 @@
                     { name: "Bourrasque Tranchante", cost: 10, cd: 0 },
                     { name: "Vision Clairvoyante", cost: 30, cd: 1 },
                     { name: "Tempête de Pétales Carnassiers", cost: 55, cd: 3 }
-                ]
+                ],
+                skillIds: [4, 17, 9]
             },
             {
                 name: "Elza Reine des Armures",
@@ -658,7 +647,8 @@
                     { name: "Lame du Chevalier Céleste", cost: 12, cd: 0 },
                     { name: "Requip : Armure Foudroyante", cost: 35, cd: 1 },
                     { name: "Danse des Épées Ultimes", cost: 60, cd: 3 }
-                ]
+                ],
+                skillIds: [0, 12, 18]
             },
             {
                 name: "Rafi Chapeau de Paille",
@@ -669,7 +659,8 @@
                     { name: "Poing Élastique", cost: 10, cd: 0 },
                     { name: "Gatling Dévastateur", cost: 35, cd: 1 },
                     { name: "Impact Royal Suprême", cost: 65, cd: 4 }
-                ]
+                ],
+                skillIds: [16, 8, 13]
             },
             {
                 name: "Kirato Épéiste Noir",
@@ -680,7 +671,8 @@
                     { name: "Double Lame Stellaire", cost: 12, cd: 0 },
                     { name: "Starburst Stream", cost: 38, cd: 1 },
                     { name: "Épée Obscure de la Nuit", cost: 60, cd: 3 }
-                ]
+                ],
+                skillIds: [10, 2, 11]
             }
         ];
 
@@ -821,40 +813,76 @@
         document.getElementById('char-archetype').addEventListener('change', () => {
             updateAvatarPreview();
             updateSkillDefaults();
-            loadedLegendSkills = null; // Reset legend skills when archetype changes
         });
 
-        // Fixed skill definitions per archetype
-        const fixedSkills = {
-            'cyber-brute': [
-                { name: "Poing d'Acier", cost: 15, cdMax: 0 },
-                { name: "Choc Sismique", cost: 35, cdMax: 1 },
-                { name: "Impact Titan", cost: 60, cdMax: 3 }
-            ],
-            'bio-speed': [
-                { name: "Frappe Éclair", cost: 15, cdMax: 0 },
-                { name: "Tornade Foudroyante", cost: 35, cdMax: 1 },
-                { name: "Vitesse Lumière", cost: 60, cdMax: 3 }
-            ],
-            'mystic-intel': [
-                { name: "Orbe Mental", cost: 15, cdMax: 0 },
-                { name: "Vortex Arcanique", cost: 35, cdMax: 1 },
-                { name: "Singularité Cosmique", cost: 60, cdMax: 3 }
-            ],
-            'balanced': [
-                { name: "Coup Hybride", cost: 15, cdMax: 0 },
-                { name: "Salve Élémentaire", cost: 35, cdMax: 1 },
-                { name: "Nova Équilibrée", cost: 60, cdMax: 3 }
-            ]
-        };
+        // --- SKILL POOL (20 compétences distinctes) ---
+        const skillPool = [
+            { id: 0,  name: "Lame de Feu",           cost: 20, cdMax: 0, dmgMult: 1.2, desc: "Tranche enflammée rapide" },
+            { id: 1,  name: "Rayon Glacial",          cost: 25, cdMax: 1, dmgMult: 1.5, desc: "Rayon de glace perçant" },
+            { id: 2,  name: "Éclair Foudroyant",      cost: 30, cdMax: 1, dmgMult: 1.8, desc: "Décharge électrique violente" },
+            { id: 3,  name: "Onde de Choc",           cost: 18, cdMax: 0, dmgMult: 1.1, desc: "Onde sismique de zone" },
+            { id: 4,  name: "Frappe Fantôme",         cost: 22, cdMax: 0, dmgMult: 1.3, desc: "Coup spectral imprévisible" },
+            { id: 5,  name: "Canon Plasma",           cost: 40, cdMax: 2, dmgMult: 2.2, desc: "Tir d'énergie concentrée" },
+            { id: 6,  name: "Tornade Infernale",      cost: 35, cdMax: 1, dmgMult: 1.9, desc: "Tourbillon destructeur" },
+            { id: 7,  name: "Morsure du Serpent",     cost: 15, cdMax: 0, dmgMult: 1.0, desc: "Attaque empoisonnée légère" },
+            { id: 8,  name: "Poing Météore",          cost: 45, cdMax: 2, dmgMult: 2.5, desc: "Impact dévastateur du ciel" },
+            { id: 9,  name: "Vortex Arcanique",       cost: 50, cdMax: 2, dmgMult: 2.8, desc: "Spirale magique puissante" },
+            { id: 10, name: "Dague Sombre",           cost: 12, cdMax: 0, dmgMult: 0.9, desc: "Coup rapide et sournois" },
+            { id: 11, name: "Souffle du Dragon",      cost: 55, cdMax: 3, dmgMult: 3.0, desc: "Flamme dévastatrice ultime" },
+            { id: 12, name: "Bouclier Briseur",       cost: 28, cdMax: 1, dmgMult: 1.6, desc: "Frappe qui ignore la défense" },
+            { id: 13, name: "Explosion Nova",         cost: 60, cdMax: 3, dmgMult: 3.2, desc: "Explosion d'énergie pure" },
+            { id: 14, name: "Lancer Stellaire",       cost: 32, cdMax: 1, dmgMult: 1.7, desc: "Projectile cosmique rapide" },
+            { id: 15, name: "Drain Vital",            cost: 25, cdMax: 1, dmgMult: 1.3, desc: "Vole des PV à l'ennemi" },
+            { id: 16, name: "Rugissement Bestial",    cost: 20, cdMax: 0, dmgMult: 1.2, desc: "Cri qui déstabilise l'adversaire" },
+            { id: 17, name: "Flèche de Lumière",      cost: 38, cdMax: 2, dmgMult: 2.0, desc: "Projectile lumineux précis" },
+            { id: 18, name: "Frappe Sismique",        cost: 42, cdMax: 2, dmgMult: 2.3, desc: "Coup qui fait trembler le sol" },
+            { id: 19, name: "Annihilation Totale",    cost: 70, cdMax: 4, dmgMult: 3.8, desc: "L'attaque la plus puissante" }
+        ];
+
+        let selectedSkills = [0, 5, 11]; // Default skill IDs
+
+        function populateSkillSelects() {
+            for (let slot = 1; slot <= 3; slot++) {
+                const select = document.getElementById('skill-slot-' + slot);
+                if (!select) return;
+                select.innerHTML = '';
+                skillPool.forEach(sk => {
+                    const opt = document.createElement('option');
+                    opt.value = sk.id;
+                    opt.textContent = sk.name + ' — ' + sk.cost + ' PM | CD: ' + sk.cdMax + ' tours';
+                    select.appendChild(opt);
+                });
+                select.value = selectedSkills[slot - 1];
+            }
+            updateSkillPreview();
+        }
+
+        function updateSkillPreview() {
+            for (let slot = 1; slot <= 3; slot++) {
+                const select = document.getElementById('skill-slot-' + slot);
+                if (!select) return;
+                const skillId = parseInt(select.value);
+                selectedSkills[slot - 1] = skillId;
+                const sk = skillPool[skillId];
+                const info = document.getElementById('skill-slot-' + slot + '-info');
+                info.innerHTML = '<i class="fa-solid fa-info-circle mr-1 text-cyber-neon"></i>' + sk.desc + 
+                    ' • <span class="text-cyber-purple font-bold">' + sk.cost + ' PM</span>' +
+                    ' • <span class="text-gray-300">Recharge: ' + sk.cdMax + ' tour(s)</span>' +
+                    ' • <span class="text-cyber-pink">×' + sk.dmgMult.toFixed(1) + ' dégâts</span>';
+            }
+        }
 
         function updateSkillDefaults() {
-            const arch = document.getElementById('char-archetype').value;
-            const skills = fixedSkills[arch] || fixedSkills['balanced'];
-            document.getElementById('skill-1-display').innerText = skills[0].name;
-            document.getElementById('skill-2-display').innerText = skills[1].name;
-            document.getElementById('skill-3-display').innerText = skills[2].name;
+            populateSkillSelects();
         }
+
+        function getSelectedSkills() {
+            return selectedSkills.map(id => {
+                const sk = skillPool[id];
+                return { name: sk.name, cost: sk.cost, cdMax: sk.cdMax, dmgMult: sk.dmgMult };
+            });
+        }
+
 
         // --- LEGENDS MODAL ---
         function openLegendModal() {
@@ -883,16 +911,8 @@
             document.getElementById('legend-modal').classList.add('hidden');
         }
 
-        let loadedLegendSkills = null;
-
         function loadLegend(idx) {
             const leg = iconicLegends[idx];
-            // Store legend skills with fixed costs
-            loadedLegendSkills = [
-                { name: leg.skills[0].name, cost: 15, cdMax: 0 },
-                { name: leg.skills[1].name, cost: 35, cdMax: 1 },
-                { name: leg.skills[2].name, cost: 60, cdMax: 3 }
-            ];
             document.getElementById('char-name').value = leg.name;
             document.getElementById('char-universe').value = leg.universe;
             document.getElementById('char-archetype').value = leg.archetype;
@@ -904,14 +924,18 @@
 
             updateStats();
 
-            // Update skill display names (read-only)
-            document.getElementById('skill-1-display').innerText = leg.skills[0].name;
-            document.getElementById('skill-2-display').innerText = leg.skills[1].name;
-            document.getElementById('skill-3-display').innerText = leg.skills[2].name;
+            // Map legend skills to closest skills from pool
+            if (leg.skillIds) {
+                selectedSkills = [...leg.skillIds];
+            } else {
+                selectedSkills = [0, 5, 11]; // defaults
+            }
+            populateSkillSelects();
 
             closeLegendModal();
             goToStep(1);
         }
+
 
         // --- SAVE & LAUNCH ARENA ---
         function saveAndEnterArena() {
@@ -926,14 +950,9 @@
             currentCharacter.universe = document.getElementById('char-universe').value.trim() || "Univers Inconnu";
             currentCharacter.archetype = document.getElementById('char-archetype').value;
             currentCharacter.maxHp = 100 + (currentCharacter.defense * 2);
-            // Use legend skills if loaded, otherwise use fixed archetype skills
-            if (loadedLegendSkills) {
-                currentCharacter.skills = JSON.parse(JSON.stringify(loadedLegendSkills));
-                loadedLegendSkills = null; // Reset after use
-            } else {
-                const arch = currentCharacter.archetype;
-                currentCharacter.skills = JSON.parse(JSON.stringify(fixedSkills[arch] || fixedSkills['balanced']));
-            }
+            // Use player-selected skills from the pool
+            currentCharacter.skills = getSelectedSkills();
+
 
             // Save to LocalStorage Pantheon
             saveToPantheon(currentCharacter);
@@ -1024,6 +1043,25 @@
             const container = document.getElementById('skills-button-container');
             container.innerHTML = '';
 
+            // === BASIC ATTACK (always available, free, scales with strength) ===
+            let basicDisabled = !battleState.isPlayerTurn;
+            let basicClass = basicDisabled ? 'bg-gray-800 border-gray-700 text-gray-500 cursor-not-allowed' : 'bg-emerald-900/40 border-emerald-500/50 text-white hover:border-emerald-400';
+            let basicDmg = Math.min(30, Math.round(currentCharacter.strength * 0.4));
+
+            container.innerHTML += `
+                <button onclick="playerBasicAttack()" ${basicDisabled ? 'disabled' : ''} class="p-3 rounded-xl border ${basicClass} flex flex-col justify-between transition text-left relative overflow-hidden">
+                    <div>
+                        <span class="text-[10px] font-bold text-emerald-400 uppercase block">Attaque de Base</span>
+                        <span class="font-bold text-sm block">Coup Direct</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-3 text-xs">
+                        <span class="text-emerald-400"><i class="fa-solid fa-hand-fist mr-1"></i>Gratuit</span>
+                        <span class="text-gray-300">~${basicDmg} dégâts</span>
+                    </div>
+                </button>
+            `;
+
+            // === SPECIAL SKILLS ===
             currentCharacter.skills.forEach((skill, idx) => {
                 let cdLeft = battleState.playerCd[idx];
                 let hasMana = battleState.playerMana >= skill.cost;
@@ -1034,7 +1072,7 @@
                 container.innerHTML += `
                     <button onclick="playerAttack(${idx})" ${disabled ? 'disabled' : ''} class="p-3 rounded-xl border ${btnClass} flex flex-col justify-between transition text-left relative overflow-hidden">
                         <div>
-                            <span class="text-[10px] font-bold text-cyber-neon uppercase block">Attaque ${idx + 1}</span>
+                            <span class="text-[10px] font-bold text-cyber-neon uppercase block">Spéciale ${idx + 1}</span>
                             <span class="font-bold text-sm block truncate">${skill.name}</span>
                         </div>
                         <div class="flex justify-between items-center mt-3 text-xs">
@@ -1045,7 +1083,7 @@
                 `;
             });
 
-            // Recovery Action Button (Consumes a turn)
+            // === RECOVERY ACTION ===
             container.innerHTML += `
                 <button onclick="playerRecover()" ${!battleState.isPlayerTurn ? 'disabled' : ''} class="p-3 rounded-xl border bg-cyber-purple/10 border-cyber-purple/40 text-cyber-purple hover:bg-cyber-purple/20 flex flex-col justify-between transition text-left">
                     <div>
@@ -1060,10 +1098,24 @@
             `;
         }
 
+
         function logMessage(msg) {
             const logs = document.getElementById('combat-logs');
             logs.innerHTML += `<div>${msg}</div>`;
             logs.scrollTop = logs.scrollHeight;
+        }
+
+        function playerBasicAttack() {
+            if (!battleState.isPlayerTurn) return;
+
+            // Basic attack: scales with strength, capped at 30
+            let dmg = Math.min(30, Math.round(currentCharacter.strength * 0.4));
+            dmg = Math.max(3, dmg); // minimum 3
+            battleState.enemyHp -= dmg;
+
+            logMessage(`<span class="text-emerald-400">[TOUR ${battleState.round}] ${currentCharacter.name} lance un Coup Direct ! ${dmg} dégâts infligés.</span>`);
+
+            checkBattleEnd();
         }
 
         function playerAttack(skillIdx) {
@@ -1076,15 +1128,16 @@
             battleState.playerMana -= skill.cost;
             battleState.playerCd[skillIdx] = skill.cdMax + 1;
 
-            // Calculate Damage
-            let baseDmg = currentCharacter.strength * 0.8 + (skillIdx + 1) * 12;
-            let finalDmg = Math.max(5, Math.round(baseDmg - (battleState.enemyData.strength * 0.2)));
+            // Calculate Damage using dmgMult
+            let baseDmg = currentCharacter.strength * 0.6 + (skill.dmgMult || 1) * 15;
+            let finalDmg = Math.max(5, Math.round(baseDmg - (battleState.enemyData.strength * 0.15)));
             battleState.enemyHp -= finalDmg;
 
             logMessage(`<span class="text-cyber-neon">[TOUR ${battleState.round}] ${currentCharacter.name} utilise ${skill.name} ! ${finalDmg} dégâts infligés.</span>`);
 
             checkBattleEnd();
         }
+
 
         function playerRecover() {
             if (!battleState.isPlayerTurn) return;
@@ -1385,6 +1438,7 @@
 
         // Initialize default stats slider view
         updateStats();
+        populateSkillSelects();
     </script>
 </body>
 </html>
